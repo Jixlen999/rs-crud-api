@@ -75,7 +75,7 @@ export const usersRoutes = async (
 
       res.statusCode = 201;
       return res.end(JSON.stringify(user));
-    } catch (error) {
+    } catch {
       res.statusCode = 500;
       return res.end(JSON.stringify({ message: 'Server error' }));
     }
@@ -125,7 +125,7 @@ export const usersRoutes = async (
 
       res.statusCode = 200;
       return res.end(JSON.stringify(updatedUser));
-    } catch (err) {
+    } catch {
       res.statusCode = 500;
       return res.end(JSON.stringify({ message: 'Server error' }));
     }

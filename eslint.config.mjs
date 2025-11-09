@@ -1,26 +1,27 @@
-import tseslint from "typescript-eslint";
-import { defineConfig } from "eslint/config";
+import eslint from '@eslint/js';
+import tseslint from 'typescript-eslint';
+import globals from 'globals';
+import prettierPlugin from 'eslint-plugin-prettier';
+import prettierConfig from 'eslint-config-prettier';
 
-export default defineConfig([
+export default tseslint.config(
+  eslint.configs.recommended,
+  ...tseslint.configs.recommended,
+  prettierConfig,
   {
-    files: ["**/*.{js,ts,mjs,mts,cjs,cts}"],
+    files: ['src/**/*.{ts,js}'],
+    ignores: ['dist', 'node_modules'],
     languageOptions: {
       globals: {
-        ...tseslint.globals.node,
+        ...globals.node,
       },
     },
     plugins: {
-      "@typescript-eslint": tseslint,
-      prettier: tseslint,
+      prettier: prettierPlugin,
     },
-    extends: [
-      "eslint:recommended",
-      "plugin:@typescript-eslint/recommended",
-      "plugin:prettier/recommended",
-    ],
     rules: {
-      "prettier/prettier": "error",
-      "@typescript-eslint/no-explicit-any": "off",
+      '@typescript-eslint/no-explicit-any': 'off',
+      'prettier/prettier': 'error',
     },
   },
-]);
+);
