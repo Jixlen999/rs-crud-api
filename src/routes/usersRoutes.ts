@@ -3,7 +3,7 @@ import { validate } from 'uuid';
 
 import { usersController } from '../controllers/usersController.ts';
 import { getRequestBody } from '../utils/getRequestBody.ts';
-import { type PostUserInput } from '../types.ts';
+import { type PostUserInput, type PutUserInput } from '../types.ts';
 
 export const usersRoutes = async (
   req: IncomingMessage,
@@ -81,13 +81,63 @@ export const usersRoutes = async (
     }
   }
 
-  // DELETE api/users/{userId}
+  // PUT api/users/{userId}
+  if (
+    parts?.[1] === 'api' &&
+    parts[2] === 'users' &&
+    userId &&
+    method === 'PUT'
+  ) {
+    if (!validate(userId)) {
+      res.statusCode = 400;
+      return res.end(JSON.stringify({ message: `Invalid userId: ${userId}` }));
+    }
+
+    try {
+      const { username, age, hobbies } = (await getRequestBody(
+        req,
+      )) as PutUserInput;
+
+      if (
+        (username && typeof username !== 'string') ||
+        (age && typeof age !== 'number') ||
+        (hobbies && !Array.isArray(hobbies)) ||
+        (hobbies && !hobbies.every((hobby) => typeof hobby === 'string'))
+      ) {
+        res.statusCode = 400;
+        return res.end(JSON.stringify({ message: 'Invalid input' }));
+      }
+
+      const fields: PutUserInput = {};
+
+      if (username !== undefined) fields.username = username;
+      if (age !== undefined) fields.age = age;
+      if (hobbies !== undefined) fields.hobbies = hobbies;
+
+      const updatedUser = usersController.updateUser(userId, fields);
+
+      if (!updatedUser) {
+        res.statusCode = 404;
+        return res.end(
+          JSON.stringify({ message: `User with id ${userId} doesn't exist` }),
+        );
+      }
+
+      res.statusCode = 200;
+      return res.end(JSON.stringify(updatedUser));
+    } catch (err) {
+      res.statusCode = 500;
+      return res.end(JSON.stringify({ message: 'Server error' }));
+    }
+  }
+
   if (
     parts?.[1] === 'api' &&
     parts[2] === 'users' &&
     userId &&
     method === 'DELETE'
   ) {
+    // DELETE api/users/{userId}
     if (!validate(userId)) {
       res.statusCode = 400;
       return res.end(JSON.stringify({ message: `Invalid userId: ${userId}` }));

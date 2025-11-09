@@ -18,3 +18,5 @@ export type User = {
 };
 
 export type PostUserInput = Omit<User, 'id'>;
+
+export type PutUserInput = Partial<Omit<User, 'id'>>;

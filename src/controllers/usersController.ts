@@ -1,7 +1,7 @@
 import { v4 as uuidv4 } from 'uuid';
-import { type PostUserInput, type User } from '../types.ts';
+import { type PostUserInput, type PutUserInput, type User } from '../types.ts';
 
-const users: User[] = [
+let users: User[] = [
   {
     id: uuidv4(),
     username: 'anna',
@@ -38,6 +38,20 @@ export const usersController = {
     users.push(user);
 
     return user;
+  },
+
+  updateUser: (id: string, fields: PutUserInput) => {
+    let updatedUser: User | null = null;
+
+    users = users.map((user) => {
+      if (user.id === id) {
+        updatedUser = { ...user, ...fields };
+        return updatedUser;
+      }
+      return user;
+    });
+
+    return updatedUser;
   },
 
   deleteUser: (id: string) => {
