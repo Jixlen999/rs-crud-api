@@ -152,7 +152,6 @@ export const usersRoutes = async (
     }
 
     res.statusCode = 204;
-    return res.end(JSON.stringify({ message: 'User deleted succesfully' }));
   }
 
   res.statusCode = 404;

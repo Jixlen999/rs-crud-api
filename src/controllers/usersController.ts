@@ -1,26 +1,7 @@
 import { v4 as uuidv4 } from 'uuid';
 import { type PostUserInput, type PutUserInput, type User } from '../types';
 
-let users: User[] = [
-  {
-    id: uuidv4(),
-    username: 'anna',
-    age: 6,
-    hobbies: ['dolls', 'painting', 'sleep'],
-  },
-  {
-    id: uuidv4(),
-    username: 'vika',
-    age: 26,
-    hobbies: ['crochet', 'games'],
-  },
-  {
-    id: uuidv4(),
-    username: 'nikita',
-    age: 26,
-    hobbies: ['pc', 'dogs', 'sport'],
-  },
-];
+let users: User[] = [];
 
 export const usersController = {
   getAll: () => users,
