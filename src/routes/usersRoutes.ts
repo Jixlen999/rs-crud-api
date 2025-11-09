@@ -77,8 +77,32 @@ export const usersRoutes = async (
       return res.end(JSON.stringify(user));
     } catch (error) {
       res.statusCode = 500;
-      return res.end(JSON.stringify({ message: 'haha' }));
+      return res.end(JSON.stringify({ message: 'Server error' }));
     }
+  }
+
+  // DELETE api/users/{userId}
+  if (
+    parts?.[1] === 'api' &&
+    parts[2] === 'users' &&
+    userId &&
+    method === 'DELETE'
+  ) {
+    if (!validate(userId)) {
+      res.statusCode = 400;
+      return res.end(JSON.stringify({ message: `Invalid userId: ${userId}` }));
+    }
+    const userIndex = usersController.deleteUser(userId);
+
+    if (userIndex === -1) {
+      res.statusCode = 404;
+      return res.end(
+        JSON.stringify({ message: `User with id ${userId} doesn't exist` }),
+      );
+    }
+
+    res.statusCode = 204;
+    return res.end(JSON.stringify({ message: 'User deleted succesfully' }));
   }
 
   res.statusCode = 404;

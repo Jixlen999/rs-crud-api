@@ -39,4 +39,12 @@ export const usersController = {
 
     return user;
   },
+
+  deleteUser: (id: string) => {
+    const userIndex = users.findIndex((user) => user.id === id);
+
+    users.splice(userIndex, 1);
+
+    return userIndex;
+  },
 };
