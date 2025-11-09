@@ -1,23 +1,5 @@
 import { v4 as uuidv4 } from 'uuid';
-
-type User = {
-  /**
-   *  Unique identifier (string, uuid) generated on server side
-   */
-  id: string;
-  /**
-   *  User's name (string, required)
-   */
-  username: string;
-  /**
-   *  User's age (number, required)
-   */
-  age: number;
-  /**
-   * User's hobbies (array of strings or empty array, required)
-   */
-  hobbies: string[];
-};
+import { type PostUserInput, type User } from '../types.ts';
 
 const users: User[] = [
   {
@@ -42,5 +24,19 @@ const users: User[] = [
 
 export const usersController = {
   getAll: () => users,
+
   getUserById: (id: string) => users.find((user) => user.id === id),
+
+  createUser: ({ username, age, hobbies }: PostUserInput) => {
+    const user: User = {
+      id: uuidv4(),
+      username,
+      age,
+      hobbies,
+    };
+
+    users.push(user);
+
+    return user;
+  },
 };
