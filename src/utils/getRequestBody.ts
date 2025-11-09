@@ -1,4 +1,4 @@
-import type { IncomingMessage } from 'node:http';
+import type { IncomingMessage } from 'http';
 
 export const getRequestBody = (req: IncomingMessage) => {
   return new Promise((resolve, reject) => {

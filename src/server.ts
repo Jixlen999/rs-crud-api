@@ -1,7 +1,7 @@
 import * as http from 'http';
 import * as dotenv from 'dotenv';
 
-import { usersRoutes } from './routes/usersRoutes.ts';
+import { usersRoutes } from './routes/usersRoutes';
 
 dotenv.config();
 

@@ -1,5 +1,5 @@
 import { v4 as uuidv4 } from 'uuid';
-import { type PostUserInput, type PutUserInput, type User } from '../types.ts';
+import { type PostUserInput, type PutUserInput, type User } from '../types';
 
 let users: User[] = [
   {
@@ -15,7 +15,7 @@ let users: User[] = [
     hobbies: ['crochet', 'games'],
   },
   {
-    id: '2',
+    id: uuidv4(),
     username: 'nikita',
     age: 26,
     hobbies: ['pc', 'dogs', 'sport'],

@@ -1,9 +1,9 @@
 import { IncomingMessage, ServerResponse } from 'http';
 import { validate } from 'uuid';
 
-import { usersController } from '../controllers/usersController.ts';
-import { getRequestBody } from '../utils/getRequestBody.ts';
-import { type PostUserInput, type PutUserInput } from '../types.ts';
+import { usersController } from '../controllers/usersController';
+import { getRequestBody } from '../utils/getRequestBody';
+import { type PostUserInput, type PutUserInput } from '../types';
 
 export const usersRoutes = async (
   req: IncomingMessage,
