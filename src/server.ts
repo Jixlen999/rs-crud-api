@@ -1,8 +1,11 @@
-import * as http from 'node:http';
+import * as http from 'http';
+import * as dotenv from 'dotenv';
 
 import { usersRoutes } from './routes/usersRoutes.ts';
 
-const PORT = 4000;
+dotenv.config();
+
+const PORT = process.env.PORT || 3000;
 
 const server = http.createServer(async (req, res) => {
   if (req.url?.startsWith('/api/users')) {

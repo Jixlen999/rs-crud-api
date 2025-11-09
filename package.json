@@ -13,9 +13,9 @@
   "license": "ISC",
   "author": "",
   "type": "module",
-  "main": "index.ts",
+  "main": "server.ts",
   "scripts": {
-    "start:dev": "nodemon --watch src --exec cross-env NODE_ENV=development ts-node --transpile-only src/server.ts",
+    "start:dev": "nodemon --watch src --exec cross-env ts-node --transpile-only src/server.ts",
     "start:prod": "tsc && node dist/server.js",
     "lint": "eslint . --ext .ts,.js",
     "lint:fix": "eslint . --ext .ts,.js --fix",
@@ -23,6 +23,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
+    "@types/dotenv": "^6.1.1",
     "@types/node": "^24.10.0",
     "@types/uuid": "^10.0.0",
     "@typescript-eslint/eslint-plugin": "^8.46.3",
