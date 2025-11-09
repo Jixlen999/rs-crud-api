@@ -5,11 +5,11 @@ import { usersRoutes } from './routes/usersRoutes.ts';
 const PORT = 4000;
 
 const server = http.createServer(async (req, res) => {
-  if (req.url == '/api/users') {
+  if (req.url?.startsWith('/api/users')) {
     usersRoutes(req, res);
   } else {
     res.statusCode = 404;
-    res.end(JSON.stringify({ message: 'Not found' }));
+    return res.end(JSON.stringify({ message: 'Not found' }));
   }
 });
 
