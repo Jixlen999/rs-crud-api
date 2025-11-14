@@ -1,0 +1,45 @@
+import { v4 as uuidv4 } from 'uuid';
+import { type PostUserInput, type PutUserInput, type User } from '../types';
+
+let users: User[] = [];
+
+export const usersController = {
+  getAll: () => users,
+
+  getUserById: (id: string) => users.find((user) => user.id === id),
+
+  createUser: ({ username, age, hobbies }: PostUserInput) => {
+    const user: User = {
+      id: uuidv4(),
+      username,
+      age,
+      hobbies,
+    };
+
+    users.push(user);
+
+    return user;
+  },
+
+  updateUser: (id: string, fields: PutUserInput) => {
+    let updatedUser: User | null = null;
+
+    users = users.map((user) => {
+      if (user.id === id) {
+        updatedUser = { ...user, ...fields };
+        return updatedUser;
+      }
+      return user;
+    });
+
+    return updatedUser;
+  },
+
+  deleteUser: (id: string) => {
+    const userIndex = users.findIndex((user) => user.id === id);
+
+    users.splice(userIndex, 1);
+
+    return userIndex;
+  },
+};
